@@ -5,11 +5,14 @@ on:
     - cron: '0 12 1 * *'   # 1st of every month at noon UTC
   workflow_dispatch:
 
+permissions:
+  contents: write   # needed to push the keepalive commit
+
 jobs:
   keepalive:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Touch keepalive file
         run: |
           date -u > .keepalive
